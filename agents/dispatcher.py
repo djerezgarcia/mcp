@@ -1,5 +1,11 @@
 import random
 
+from .coder import coder_agent_handler
+from .executor import executor_agent_handler
+from .planner import planner_agent_handler
+from .retreiver import retriever_agent_handler
+
+
 
 def dispatch_mcp_message(message):
     routing_table = {
@@ -18,7 +24,7 @@ def dispatch_mcp_message(message):
 def resolve_recipient_by_role(role):
     # For example, randomly distribute among available agents of a role
     role_map = {
-        "retriever": ["retriever_agent_1", "retriever_agent_2"],
+        "retriever": ["retriever_agent"],
         "coder": ["coder_agent"]
     }
     return random.choice(role_map[role])
@@ -60,3 +66,6 @@ def safe_dispatch(message):
     if has_visited(message["recipient"], message):
         raise RuntimeError(f"Cycle detected: {message['recipient']} already visited")
     return dispatch_mcp_message(message)
+
+def log_route(message):
+    print(f"[ROUTE] {message['sender']} → {message['recipient']} | task: {message['task']}")
